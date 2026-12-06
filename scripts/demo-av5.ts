@@ -7,6 +7,9 @@ async function wait<T>(fn:()=>Promise<T|undefined>,label:string):Promise<T> {
   for(let i=0;i<45;i++){const result=await fn();if(result)return result;await new Promise(r=>setTimeout(r,2000));}throw new Error(`Tempo excedido: ${label}`);
 }
 const traceId=randomBytes(16).toString('hex');
+// O catálogo herdado guarda profissionais por 5s. Um catálogo ainda fresco
+// evita a chamada AMQP legítima; esta demonstração precisa exercitar os quatro serviços.
+await new Promise(resolve=>setTimeout(resolve,5200));
 const result=await json(base+'/projetos',{method:'POST',headers:{'content-type':'application/json',traceparent:`00-${traceId}-${randomBytes(8).toString('hex')}-01`},body:JSON.stringify({...projetoDemo,id:randomUUID()})});
 assert.equal(result.equipe.membros.length,2);
 console.log(`Projeto real criado. Trace ID: ${traceId}`);
