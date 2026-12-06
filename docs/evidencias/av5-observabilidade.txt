@@ -1,0 +1,12 @@
+
+> cinebridge-av5-tpii@5.0.0 demo:av5
+> node scripts/demo-av5.ts
+
+Projeto real criado. Trace ID: 7eaf8cd4e092ad4b1f8841804d7e622a
+Prometheus: 4 serviços/instâncias com scraping aprovado; RabbitMQ também instrumentado.
+Jaeger: um único trace atravessou API, profissionais, projetos, notificações e a outbox.
+Loki: log JSON localizado pelo mesmo identificador de trace.
+Grafana: Saúde Operacional
+Grafana: Inteligência de Negócio
+Grafana: Evolução Dinâmica
+AV5: OBSERVABILIDADE APROVADA. Projeto: d78d4f35-d1b9-4f43-bad6-d3ce7cb4194c. Spans: 17.

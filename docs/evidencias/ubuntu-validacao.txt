@@ -1,0 +1,230 @@
+
+> cinebridge@2.1.0 typecheck
+> tsc --noEmit
+
+
+> cinebridge@2.1.0 coverage
+> c8 --all --include=src/**/*.ts --reporter=text --reporter=html --reporter=json-summary --check-coverage --lines=81 --functions=81 --statements=81 --branches=81 node --test tests/*.test.ts
+
+✔ catálogo travado retorna fallback, permite nova consulta e ignora resposta antiga (16.529225ms)
+✔ primeira consulta travada retorna parcial; cache vencido não é usado (11.655138ms)
+✔ invalidação durante leitura não devolve cadastro anterior nem apaga consulta nova (1.674064ms)
+✔ observador travado tem prazo próprio e não impede os demais (11.571807ms)
+✔ throws síncronos e rejeições tardias ficam observados após timeout (35.52904ms)
+✔ worker reagenda evento travado, avança para o próximo e fecha sem consumir novo lote (7.112571ms)
+✔ encerramento espera somente o evento em curso e preserva os seguintes (5.350046ms)
+✔ prazos inválidos são rejeitados e observador cancelado não persiste efeitos (0.715705ms)
+✔ documentario: Prototype copia todo o agregado e mantém métodos (3.451602ms)
+✔ documentario: fábrica integra validação, ranking, confirmação, relatório e notificação (13.86509ms)
+✔ documentario: HTTP aceita família e rejeita suas restrições inválidas (141.587187ms)
+✔ animacao: Prototype copia todo o agregado e mantém métodos (0.788637ms)
+✔ animacao: fábrica integra validação, ranking, confirmação, relatório e notificação (2.42356ms)
+✔ animacao: HTTP aceita família e rejeita suas restrições inválidas (48.13112ms)
+✔ publicitario: Prototype copia todo o agregado e mantém métodos (0.605973ms)
+✔ publicitario: fábrica integra validação, ranking, confirmação, relatório e notificação (1.914869ms)
+✔ publicitario: HTTP aceita família e rejeita suas restrições inválidas (34.23187ms)
+✔ extensão: quarta fábrica aplica regras e preferências próprias pela API (33.415228ms)
+✔ falha de notificação é reagendada e não altera a equipe (0.705205ms)
+✔ registros rejeitam nomes vazios e protótipos ausentes (0.179024ms)
+✔ trocar somente a família muda a preferência no mesmo catálogo (0.732335ms)
+✔ validação específica cobre metadados, captação e alteração de competências após sugestão (0.810646ms)
+✔ animação preserva família ao substituir, recusar e reavaliar; aceita novos papéis via HTTP (37.381571ms)
+✔ REST: criação, ajustes, convites, relatório e consultas dos observadores (164.228054ms)
+✔ HTTP: identifica o responsável, valida entradas e não expõe erros internos (61.566482ms)
+✔ API lista modelos e cria clones independentes, com ajustes parciais e novos IDs (166.62096ms)
+✔ API de modelos rejeita entrada incompleta, modelo ausente, troca de família e papéis incoerentes (63.045128ms)
+✔ registro de modelos protege listagem, restrições e listas contra alteração externa (0.553862ms)
+✔ substituição valida todos os papéis essenciais mesmo ao recalcular somente o diretor (1.618733ms)
+✔ projeto parcial mantém requisitos essenciais durante recusa e reavaliação (7.166489ms)
+✔ as três famílias são confirmadas pela API usando o catálogo demonstrativo (51.067886ms)
+✔ dados da demonstração reproduzem a troca de estratégia documentada (6.018359ms)
+✔ Strategy: troca do algoritmo muda o primeiro diretor (0.849547ms)
+✔ filtragem usa vizinhos e tem fallback de histórico para novos profissionais (0.387958ms)
+✔ Template Method: sequência fixa, etapas substituíveis e interrupção em erro (1.842379ms)
+✔ orquestrador respeita disponibilidade, localização, orçamento, exclusões e papéis fixos (1.589883ms)
+✔ visitantes percorrem a mesma árvore sem modificar seus dados (1.289347ms)
+✔ visitante detecta árvore incompleta, duplicação, preço, local e período inconsistentes (0.679774ms)
+✔ Observer: falha assíncrona isolada, retry e efeitos idempotentes (2.506961ms)
+✔ catálogo compartilha consulta, usa cache por até cinco minutos e não oculta indisponibilidade (2.105179ms)
+✔ PostgreSQL real: migração, HTTP, rollback, concorrência, reserva e outbox (638.024265ms)
+✔ competência mede nível atendido e não penaliza habilidades adicionais (1.965021ms)
+✔ gênero e papel do histórico mudam a pontuação sem substituir competência (11.100552ms)
+✔ alocação encontra equipe que a escolha do primeiro candidato impediria (1.215025ms)
+✔ viabilidade e prioridade de papéis coincidem com busca exaustiva em 150 catálogos (48.838574ms)
+✔ precision@k usa rótulos independentes, penaliza posições ausentes e permite comparar parâmetros (1.502922ms)
+✔ ciclo completo: criação, aceite bilateral, confirmação e relatório (10.256723ms)
+✔ rejeitar e substituir recalculam um papel mantendo escolhas e convites restantes (3.412942ms)
+✔ substituição explícita valida preço, papel, exclusão e duplicação (2.158545ms)
+✔ recusa de convite notifica produtor e gera alternativa (2.177455ms)
+✔ reavaliação invalida convites e aplica novo orçamento e algoritmo (1.160504ms)
+✔ versão impede sobrescrita e o responsável informado precisa corresponder ao projeto (2.424485ms)
+✔ fallback gera parcial e confirmação falha sem corromper estado quando catálogo cai (3.544681ms)
+✔ cadastro validado grava evento e convite sem membro é rejeitado (10.045379ms)
+✔ redução pequena do orçamento reavalia a equipe e invalida o convite anterior (1.4176ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1060.398715
+---------------------|---------|----------|---------|---------|-----------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+---------------------|---------|----------|---------|---------|-----------------------
+All files            |   96.36 |    97.44 |   96.77 |   96.36 |
+ src                 |       0 |        0 |       0 |       0 |
+  main.ts            |       0 |        0 |       0 |       0 | 1-68
+ src/application     |     100 |      100 |     100 |     100 |
+  events.ts          |     100 |      100 |     100 |     100 |
+  ports.ts           |     100 |      100 |     100 |     100 |
+  service.ts         |     100 |      100 |     100 |     100 |
+  timeout.ts         |     100 |      100 |     100 |     100 |
+ src/domain          |     100 |    96.64 |   97.45 |     100 |
+  allocation.ts      |     100 |      100 |     100 |     100 |
+  factories.ts       |     100 |      100 |   94.73 |     100 |
+  family-products.ts |     100 |    90.16 |     100 |     100 | 46,56,106-107,117-118
+  model.ts           |     100 |      100 |     100 |     100 |
+  notifications.ts   |     100 |      100 |   85.71 |     100 |
+  orchestrator.ts    |     100 |      100 |     100 |     100 |
+  projects.ts        |     100 |       96 |     100 |     100 | 45
+  strategies.ts      |     100 |     92.3 |     100 |     100 | 17,136,149,153-154
+  visitors.ts        |     100 |      100 |     100 |     100 |
+ src/http            |     100 |    97.43 |     100 |     100 |
+  app.ts             |     100 |    97.29 |     100 |     100 | 13
+  schemas.ts         |     100 |      100 |     100 |     100 |
+ src/infrastructure  |   95.84 |    95.69 |    91.3 |   95.84 |
+  cli.ts             |       0 |        0 |       0 |       0 | 1-25
+  database.ts        |   96.29 |      100 |      80 |   96.29 | 82-85
+  entities.ts        |     100 |      100 |     100 |     100 |
+  repository.ts      |   99.26 |    96.34 |     100 |   99.26 | 83-84
+  seed.ts            |     100 |      100 |     100 |     100 |
+---------------------|---------|----------|---------|---------|-----------------------
+
+> cinebridge@2.1.0 demo:familias
+> node scripts/demo-familias.ts
+
+
+=== DOCUMENTARIO ===
+Projeto ddd66ee1-255d-4922-a282-6b0875ff96e7 (documentario)
+Equipe: SUGERIDA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+{
+  titulo: 'Equipe de documentário',
+  mensagem: 'Equipe de documentário: RECOMENDACAO_GERADA',
+  projetoId: 'ddd66ee1-255d-4922-a282-6b0875ff96e7'
+}
+
+=== ANIMACAO ===
+Projeto fc15b056-8aa1-444c-96d0-849f67dd9d2e (animacao)
+Equipe: SUGERIDA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+{
+  titulo: 'Equipe de animação',
+  mensagem: 'Equipe de animação: RECOMENDACAO_GERADA',
+  projetoId: 'fc15b056-8aa1-444c-96d0-849f67dd9d2e'
+}
+
+=== PUBLICITARIO ===
+Projeto 0104dd5b-3de1-48e6-8e26-e485da6b926d (publicitario)
+Equipe: SUGERIDA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+{
+  titulo: 'Equipe de campanha publicitária',
+  mensagem: 'Equipe de campanha publicitária: RECOMENDACAO_GERADA',
+  projetoId: '0104dd5b-3de1-48e6-8e26-e485da6b926d'
+}
+
+Três famílias executadas; clones independentes, papéis essenciais e validações aprovados.
+
+> cinebridge@2.1.0 verify:api
+> node --env-file-if-exists=.env scripts/verificar-api.ts
+
+.env not found. Continuing without it.
+Modelos disponíveis: documentario, animacao, publicitario
+
+documentario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000001 (documentario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+Notificação da família persistida.
+
+animacao: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000002 (animacao)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+Notificação da família persistida.
+
+publicitario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000003 (publicitario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+Notificação da família persistida.
+Modelos disponíveis: documentario, animacao, publicitario
+
+documentario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000001 (documentario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+Notificação da família persistida.
+
+animacao: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000002 (animacao)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+Notificação da família persistida.
+
+publicitario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000003 (publicitario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+Notificação da família persistida.
+API real: três famílias confirmadas e segunda execução retomada com sucesso.

@@ -1,0 +1,90 @@
+
+> cinebridge-av4-tpii@4.0.0 verify:api
+> node --env-file-if-exists=.env scripts/verificar-api.ts
+
+.env not found. Continuing without it.
+Modelos disponíveis: documentario, animacao, publicitario
+
+documentario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000001 (documentario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+Notificação da família persistida.
+
+animacao: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000002 (animacao)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+Notificação da família persistida.
+
+publicitario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000003 (publicitario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+Notificação da família persistida.
+Modelos disponíveis: documentario, animacao, publicitario
+
+documentario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000001 (documentario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+Notificação da família persistida.
+
+animacao: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000002 (animacao)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+Notificação da família persistida.
+
+publicitario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000003 (publicitario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+Notificação da família persistida.
+AV3: CONFIRMADA (2 profissionais).
+Composite: custo previsto 200000 centavos; prazo paralelo 10 dias.
+Adapter: arquivo recuperado; pagamento simulado e estornado.
+Pagamento repetido: mesma transação, sem nova cobrança.
+Relatório: 2 serviços com profissionais e disponibilidade.
+Decorator: gzip HTTP verificado; 3 registros de auditoria nesta execução do servidor.
+Cache: 1 acertos; 2 consultas sem entrada válida.
+AV3: CONFIRMADA (2 profissionais).
+Composite: custo previsto 200000 centavos; prazo paralelo 10 dias.
+Adapter: arquivo recuperado; pagamento simulado e estornado.
+Pagamento repetido: mesma transação, sem nova cobrança.
+Relatório: 2 serviços com profissionais e disponibilidade.
+Decorator: gzip HTTP verificado; 3 registros de auditoria nesta execução do servidor.
+Cache: 1 acertos; 2 consultas sem entrada válida.
+API real: três famílias confirmadas e segunda execução retomada com sucesso.

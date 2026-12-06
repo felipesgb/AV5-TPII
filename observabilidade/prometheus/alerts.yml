@@ -1,0 +1,33 @@
+groups:
+  - name: cinebridge
+    rules:
+      - alert: ServicoIndisponivel
+        expr: up{job="cinebridge"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Microsserviço indisponível
+      - alert: LatenciaElevada
+        expr: histogram_quantile(0.99, sum by (le,service)
+          (rate(cinebridge_http_duration_seconds_bucket[5m]))) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: P99 acima de dois segundos
+      - alert: ErrosElevados
+        expr: sum by(service)(rate(cinebridge_http_requests_total{status=~"5.."}[5m])) /
+          sum by(service)(rate(cinebridge_http_requests_total[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Mais de 5% de respostas 5xx
+      - alert: FilaAcumulada
+        expr: sum(rabbitmq_queue_messages_ready) > 100
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Fila acima de 100 mensagens

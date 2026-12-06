@@ -1,0 +1,30 @@
+
+> cinebridge-av4-tpii@4.0.0 verify:recuperacao
+> node scripts/verificar-recuperacao.mjs
+
+ Container cinebridge-av4-cinebridge-notificacoes-1 Stopping
+ Container cinebridge-av4-cinebridge-notificacoes-1 Stopped
+Projeto recomendado com consumidor de notificações parado.
+ Container cinebridge-av4-cinebridge-mq-1 Waiting
+ Container cinebridge-av4-notificacoes-db-1 Waiting
+ Container cinebridge-av4-notificacoes-db-1 Healthy
+ Container cinebridge-av4-cinebridge-mq-1 Healthy
+ Container cinebridge-av4-cinebridge-notificacoes-1 Starting
+ Container cinebridge-av4-cinebridge-notificacoes-1 Started
+Mensagens acumuladas entregues após retorno do consumidor.
+ Container cinebridge-av4-cinebridge-mq-1 Stopping
+ Container cinebridge-av4-cinebridge-mq-1 Stopped
+Health check detectou indisponibilidade do RabbitMQ.
+ Container cinebridge-av4-cinebridge-mq-1 Starting
+ Container cinebridge-av4-cinebridge-mq-1 Started
+Quatro serviços reconectados automaticamente após reinício do RabbitMQ.
+ Container cinebridge-av4-notificacoes-db-1 Restarting
+ Container cinebridge-av4-recomendacoes-db-1 Restarting
+ Container cinebridge-av4-projetos-db-1 Restarting
+ Container cinebridge-av4-profissionais-db-1 Restarting
+ Container cinebridge-av4-projetos-db-1 Started
+ Container cinebridge-av4-notificacoes-db-1 Started
+ Container cinebridge-av4-profissionais-db-1 Started
+ Container cinebridge-av4-recomendacoes-db-1 Started
+Recomendação, projeto, profissionais e notificações persistiram após reinício dos quatro bancos.
+Interface RabbitMQ acessível; filas duráveis verificadas. RECUPERAÇÃO: APROVADA.

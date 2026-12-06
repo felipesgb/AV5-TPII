@@ -1,0 +1,152 @@
+
+> cinebridge-av5-tpii@5.0.0 coverage
+> c8 --all --exclude=src/distributed/** --include=src/**/*.ts --reporter=text --reporter=html --reporter=json-summary --check-coverage --lines=81 --functions=81 --statements=81 --branches=81 node --test tests/*.test.ts
+
+✔ catálogo travado retorna fallback, permite nova consulta e ignora resposta antiga (41.2429ms)
+✔ primeira consulta travada retorna parcial; cache vencido não é usado (29.8666ms)
+✔ invalidação durante leitura não devolve cadastro anterior nem apaga consulta nova (1.2707ms)
+✔ observador travado tem prazo próprio e não impede os demais (13.5203ms)
+✔ throws síncronos e rejeições tardias ficam observados após timeout (46.3029ms)
+✔ worker reagenda evento travado, avança para o próximo e fecha sem consumir novo lote (15.8239ms)
+✔ encerramento espera somente o evento em curso e preserva os seguintes (15.763ms)
+✔ prazos inválidos são rejeitados e observador cancelado não persiste efeitos (0.587ms)
+✔ Disponibilidade: subpacotes não podem reservar a mesma pessoa, mesmo com IDs repetidos (2.5597ms)
+✔ Fonte externa: cria, persiste, confirma e relata sem importação manual; troca invalida catálogo (12.3698ms)
+✔ Fonte externa: remoção ou falha bloqueia confirmação sem alterar estado (2.2987ms)
+✔ Fonte externa: falha na atualização conserva apenas o último catálogo provisório da mesma origem (0.8132ms)
+✔ Sincronização rejeita IDs duplicados e respostas da fonte substituída (0.5132ms)
+✔ Pagamentos: repetição sequencial e concorrente usa uma transação, com isolamento e conflito de chave (21.886ms)
+✔ Pagamentos: falha na consulta de status e troca de gateway não refazem a cobrança (2.1017ms)
+✔ Pagamentos: erro ambíguo do gateway não é reenviado automaticamente (1.5862ms)
+✔ Cache: contadores de acerto e falta por produtor, sem expor outros produtores (1.0225ms)
+✔ HTTP: fonte externa, relatório por serviço, métricas privadas e repetição do pagamento (198.9402ms)
+﹣ AV4: integração real AMQP, bancos isolados, concorrência e idempotência (1.3522ms) # SKIP
+✔ documentario: Prototype copia todo o agregado e mantém métodos (3.2133ms)
+✔ documentario: fábrica integra validação, ranking, confirmação, relatório e notificação (17.7435ms)
+✔ documentario: HTTP aceita família e rejeita suas restrições inválidas (201.2629ms)
+✔ animacao: Prototype copia todo o agregado e mantém métodos (0.5763ms)
+✔ animacao: fábrica integra validação, ranking, confirmação, relatório e notificação (1.9077ms)
+✔ animacao: HTTP aceita família e rejeita suas restrições inválidas (55.8309ms)
+✔ publicitario: Prototype copia todo o agregado e mantém métodos (0.5821ms)
+✔ publicitario: fábrica integra validação, ranking, confirmação, relatório e notificação (1.7628ms)
+✔ publicitario: HTTP aceita família e rejeita suas restrições inválidas (39.9955ms)
+✔ extensão: quarta fábrica aplica regras e preferências próprias pela API (40.509ms)
+✔ falha de notificação é reagendada e não altera a equipe (0.678ms)
+✔ registros rejeitam nomes vazios e protótipos ausentes (0.1883ms)
+✔ trocar somente a família muda a preferência no mesmo catálogo (0.7165ms)
+✔ validação específica cobre metadados, captação e alteração de competências após sugestão (0.8955ms)
+✔ animação preserva família ao substituir, recusar e reavaliar; aceita novos papéis via HTTP (40.1166ms)
+✔ latência >2 segundos durante cinco minutos troca uma vez; limiar exato não dispara (2.5687ms)
+✔ métrica ausente, queda abaixo do limiar e interrupção reiniciam contagem (0.2492ms)
+✔ cache ajusta TTL com cooldown, limites, e não reage a ausência de amostras (0.2216ms)
+✔ CPU alta exige dez minutos; máximo de uma extra, queda encerra apenas extras (0.6522ms)
+✔ compressão reduz trabalho sob CPU alta e restaura o nível normal (0.1754ms)
+✔ Docker clona somente serviço autorizado, sem portas do host, e remove apenas extra (1.6665ms)
+✔ auditoria é persistida e compactada por tamanho com conteúdo recuperável (19.2535ms)
+✔ REST: criação, ajustes, convites, relatório e consultas dos observadores (201.3083ms)
+✔ HTTP: identifica o responsável, valida entradas e não expõe erros internos (59.7601ms)
+✔ API lista modelos e cria clones independentes, com ajustes parciais e novos IDs (198.7385ms)
+✔ API de modelos rejeita entrada incompleta, modelo ausente, troca de família e papéis incoerentes (54.4188ms)
+✔ registro de modelos protege listagem, restrições e listas contra alteração externa (0.4645ms)
+✔ substituição valida todos os papéis essenciais mesmo ao recalcular somente o diretor (1.9637ms)
+✔ projeto parcial mantém requisitos essenciais durante recusa e reavaliação (10.5458ms)
+✔ as três famílias são confirmadas pela API usando o catálogo demonstrativo (53.3734ms)
+{"level":"info","timestamp":"2026-12-06T19:34:48.625Z","service":"cinebridge-api","trace_id":"00000000000000000000000000000000","correlation_id":"00000000000000000000000000000000","route":"/items/:id","method":"GET","status":500,"msg":"Requisição concluída"}
+✔ endpoint Prometheus registra erro e usa rota normalizada sem UUID como label (120.1519ms)
+✔ configuração valida limites e rejeita versões antigas sem sobrescrever decisão nova (0.645ms)
+✔ alterações de cache são usadas pelo recomendador e preservam cópias do ranking (1.1098ms)
+✔ negócio mantém convites recusados em zero quando há apenas aceitos (1.6197ms)
+✔ dados da demonstração reproduzem a troca de estratégia documentada (5.586ms)
+✔ Strategy: troca do algoritmo muda o primeiro diretor (0.865ms)
+✔ filtragem usa vizinhos e tem fallback de histórico para novos profissionais (0.3854ms)
+✔ Template Method: sequência fixa, etapas substituíveis e interrupção em erro (2.0571ms)
+✔ orquestrador respeita disponibilidade, localização, orçamento, exclusões e papéis fixos (1.8228ms)
+✔ visitantes percorrem a mesma árvore sem modificar seus dados (1.5278ms)
+✔ visitante detecta árvore incompleta, duplicação, preço, local e período inconsistentes (0.7227ms)
+✔ Observer: falha assíncrona isolada, retry e efeitos idempotentes (2.2209ms)
+✔ catálogo compartilha consulta, usa cache por até cinco minutos e não oculta indisponibilidade (1.4321ms)
+▶ PostgreSQL real: migração, HTTP, rollback, concorrência, reserva e outbox
+  ✔ ATVIII: árvore e política persistem após reabrir a conexão (85.7873ms)
+  ✔ ATVIII revisada: fonte externa sincroniza referências e confirma com PostgreSQL (177.9822ms)
+✔ PostgreSQL real: migração, HTTP, rollback, concorrência, reserva e outbox (1447.2373ms)
+✔ competência mede nível atendido e não penaliza habilidades adicionais (2.0054ms)
+✔ gênero e papel do histórico mudam a pontuação sem substituir competência (10.1227ms)
+✔ alocação encontra equipe que a escolha do primeiro candidato impediria (1.1836ms)
+✔ viabilidade e prioridade de papéis coincidem com busca exaustiva em 150 catálogos (46.2137ms)
+✔ precision@k usa rótulos independentes, penaliza posições ausentes e permite comparar parâmetros (1.6925ms)
+✔ ciclo completo: criação, aceite bilateral, confirmação e relatório (10.0556ms)
+✔ rejeitar e substituir recalculam um papel mantendo escolhas e convites restantes (2.3301ms)
+✔ substituição explícita valida preço, papel, exclusão e duplicação (1.6101ms)
+✔ recusa de convite notifica produtor e gera alternativa (1.0116ms)
+✔ reavaliação invalida convites e aplica novo orçamento e algoritmo (1.0261ms)
+✔ versão impede sobrescrita e o responsável informado precisa corresponder ao projeto (1.4927ms)
+✔ fallback gera parcial e confirmação falha sem corromper estado quando catálogo cai (1.8573ms)
+✔ cadastro validado grava evento e convite sem membro é rejeitado (14.4523ms)
+✔ redução pequena do orçamento reavalia a equipe e invalida o convite anterior (1.1632ms)
+✔ Composite: custo, prazo paralelo, delegação no projeto e independência do clone (3.955ms)
+✔ Composite: profundidade, ciclos, duplicação de papéis e cronograma inválido (1.0014ms)
+✔ Decorator: cache evita recomputação, reduz latência e não devolve referências mutáveis (50.009ms)
+✔ Decorator: auditoria registra sucesso, falha e duração; compressão preserva ranking (2.0202ms)
+✔ Decorator: diferentes ordens preservam resultados e alteram o que a auditoria observa (1.3786ms)
+✔ Adapter integrado: s3/stripe, arquivos e pagamento pelo mesmo sistema (10.1625ms)
+✔ Adapter integrado: google/pagseguro, arquivos e pagamento pelo mesmo sistema (3.8744ms)
+✔ Adapter profissional: LinkedIn traduz dados, avaliações e importação persistida no catálogo (1.7522ms)
+✔ HTTP: hierarquia sem requisitos antigos, gzip real, auditoria, arquivos e validação (189.3274ms)
+✔ Composite: alterações pelo atributo servicoPrincipal são clonadas e delegadas (0.3341ms)
+✔ Adapter: falhas e valores inválidos propagam sem inventar sucesso (1.0589ms)
+ℹ tests 90
+ℹ suites 0
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2788.2681
+-------------------------|---------|----------|---------|---------|-------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------------|---------|----------|---------|---------|-------------------------
+All files                |   90.92 |    93.99 |   93.73 |   90.92 |
+ src                     |       0 |        0 |       0 |       0 |
+  main.ts                |       0 |        0 |       0 |       0 | 1-68
+ src/application         |   97.08 |    97.61 |   98.21 |   97.08 |
+  adapters.ts            |       0 |        0 |       0 |       0 | 1-21
+  events.ts              |     100 |      100 |     100 |     100 |
+  ports.ts               |     100 |      100 |     100 |     100 |
+  professional-source.ts |     100 |    93.75 |     100 |     100 | 22
+  service.ts             |     100 |    97.42 |     100 |     100 | 71,133,147
+  timeout.ts             |     100 |      100 |     100 |     100 |
+ src/domain              |   99.85 |    95.11 |   97.68 |   99.85 |
+  allocation.ts          |     100 |       98 |     100 |     100 | 20
+  decorators.ts          |   99.02 |    92.64 |     100 |   99.02 | 99
+  factories.ts           |     100 |      100 |   94.59 |     100 |
+  family-products.ts     |     100 |    90.16 |     100 |     100 | 47,57,107-108,118-119
+  model.ts               |     100 |      100 |     100 |     100 |
+  notifications.ts       |     100 |      100 |   85.71 |     100 |
+  orchestrator.ts        |     100 |      100 |     100 |     100 |
+  projects.ts            |     100 |       96 |     100 |     100 | 45
+  service-report.ts      |     100 |    71.42 |     100 |     100 | 24,27,36-37
+  services.ts            |   99.11 |     96.7 |   96.29 |   99.11 | 96
+  strategies.ts          |     100 |     92.3 |     100 |     100 | 17,136,149,153-154
+  visitors.ts            |     100 |      100 |     100 |     100 |
+ src/governance          |   54.13 |    84.26 |   73.91 |   54.13 |
+  docker.ts              |      56 |    77.77 |   55.55 |      56 | 10-20,27-30,32-36,38-50
+  executor.ts            |       0 |        0 |       0 |       0 | 1-13
+  main.ts                |       0 |        0 |       0 |       0 | 1-65
+  policy.ts              |     100 |      100 |     100 |     100 |
+  storage.ts             |     100 |     64.7 |     100 |     100 | 7,10,19-23,26
+ src/http                |     100 |    95.83 |     100 |     100 |
+  app.ts                 |     100 |    95.71 |     100 |     100 | 18,35,40
+  schemas.ts             |     100 |      100 |     100 |     100 |
+ src/infrastructure      |   87.16 |    95.45 |   93.75 |   87.16 |
+  adapters.ts            |     100 |    96.92 |     100 |     100 | 11,68
+  cli.ts                 |       0 |        0 |       0 |       0 | 1-25
+  database.ts            |   26.31 |      100 |   42.85 |   26.31 | 8-80,82-85,89-93,95-96
+  entities.ts            |     100 |      100 |     100 |     100 |
+  external-simulated.ts  |     100 |    92.68 |     100 |     100 | 15,32,41
+  repository.ts          |   99.26 |    96.34 |     100 |   99.26 | 83-84
+  seed.ts                |     100 |      100 |     100 |     100 |
+ src/observability       |   82.69 |    67.44 |   66.66 |   82.69 |
+  business.ts            |   62.96 |       50 |     100 |   62.96 | 6-9,11-13,24-26
+  config.ts              |     100 |      100 |     100 |     100 |
+  telemetry.ts           |   83.49 |    59.25 |   58.33 |   83.49 | 50-55,60-66,68-71
+-------------------------|---------|----------|---------|---------|-------------------------

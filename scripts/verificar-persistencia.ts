@@ -1,0 +1,21 @@
+import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { randomUUID,randomBytes } from 'node:crypto';
+import { projetoDemo } from '../src/infrastructure/seed.ts';
+async function wait<T>(fn:()=>Promise<T|undefined>):Promise<T>{for(let i=0;i<60;i++){try{const r=await fn();if(r)return r;}catch{}await new Promise(r=>setTimeout(r,1000));}throw new Error('Tempo excedido na persistência.');}
+const trace=randomBytes(16).toString('hex');
+const r=await fetch('http://127.0.0.1:3000/projetos',{method:'POST',headers:{'content-type':'application/json',traceparent:`00-${trace}-${randomBytes(8).toString('hex')}-01`},body:JSON.stringify({...projetoDemo,id:randomUUID()})});assert.equal(r.status,201);
+const traceUrl=`http://127.0.0.1:16686/api/traces/${trace}`;
+await wait(async()=>{const r=await fetch(traceUrl);if(!r.ok)return;const d:any=await r.json();return d.data?.[0]?.spans.length>=10?d:undefined;});
+const logUrl='http://127.0.0.1:3100/loki/api/v1/query_range?query='+encodeURIComponent(`{job="cinebridge"} |= "${trace}"`);
+await wait(async()=>{const r=await fetch(logUrl);const d:any=await r.json();return d.data?.result.length?d:undefined;});
+const time=Date.now()/1000;
+const metricUrl='http://127.0.0.1:9090/api/v1/query?query=cinebridge_recommendations_total&time='+time;
+const metricBefore:any=await (await fetch(metricUrl)).json();assert.ok(metricBefore.data.result.length);
+const restart=spawnSync('docker',['compose','restart','prometheus','grafana','loki','jaeger'],{stdio:'inherit'});assert.equal(restart.status,0);
+await wait(async()=>{const r=await fetch(traceUrl);return r.ok?await r.json():undefined;});
+await wait(async()=>{const r=await fetch(logUrl);const d:any=await r.json();return d.data?.result.length?d:undefined;});
+const after:any=await wait(async()=>{const r=await fetch(metricUrl);return r.ok?await r.json():undefined;});assert.deepEqual(after.data.result,metricBefore.data.result);
+const auth='Basic '+Buffer.from(`${process.env.GRAFANA_USER??'admin'}:${process.env.GRAFANA_PASSWORD??'cinebridge-av5'}`).toString('base64');
+await wait(async()=>{const r=await fetch('http://127.0.0.1:3030/api/dashboards/uid/saude-operacional',{headers:{authorization:auth}});return r.ok?true:undefined;});
+console.log(`PERSISTÊNCIA AV5: APROVADA. Série histórica, log ${trace}, trace Badger e dashboard recuperados após reiniciar os quatro backends.`);

@@ -1,0 +1,11 @@
+
+> cinebridge-av4-tpii@4.0.0 demo:av4
+> node scripts/demo-av4.ts
+
+Saudável: cinebridge-api
+Saudável: cinebridge-profissionais
+Saudável: cinebridge-projetos
+Saudável: cinebridge-notificacoes
+Recomendação com 2 profissionais consultados via RabbitMQ; projeto persistido no serviço de projetos.
+Eventos de criação, atualização, convite aceito e finalização entregues nos canais email local e interno, sem duplicação.
+AV4: APROVADA. Projeto: 13ccfffa-f237-4e2f-b799-413389ea3ffb

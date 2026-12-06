@@ -1,0 +1,12 @@
+
+> cinebridge-av4-tpii@4.0.0 demo:av3
+> node --env-file-if-exists=.env scripts/demo-api-av3.ts
+
+.env not found. Continuing without it.
+AV3: CONFIRMADA (2 profissionais).
+Composite: custo previsto 200000 centavos; prazo paralelo 10 dias.
+Adapter: arquivo recuperado; pagamento simulado e estornado.
+Pagamento repetido: mesma transação, sem nova cobrança.
+Relatório: 2 serviços com profissionais e disponibilidade.
+Decorator: gzip HTTP verificado; 3 registros de auditoria nesta execução do servidor.
+Cache: 1 acertos; 2 consultas sem entrada válida.

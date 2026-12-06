@@ -1,0 +1,32 @@
+{
+  "id": "40000000-0000-4000-8000-000000000004",
+  "produtorId": "00000000-0000-4000-8000-000000000002",
+  "genero": "drama",
+  "duracao": 15,
+  "orcamento": 300000,
+  "inicio": "2028-11-01",
+  "prazo": "2028-11-20",
+  "captacao": "ficcao",
+  "localizacao": "São Paulo",
+  "estrategia": "cosseno",
+  "parametros": { "tecnico": 3, "historico": 1 },
+  "decoradores": ["cache", "auditoria", "compressao"],
+  "servicoPrincipal": {
+    "tipo": "pacote", "nome": "Produção audiovisual",
+    "servicos": [
+      {
+        "tipo": "atomico", "nome": "Direção", "custo": 100000, "prazo": 10,
+        "requisito": { "papel": "DIRETOR", "peso": 2, "competencias": { "direcao": 10 } }
+      },
+      {
+        "tipo": "pacote", "nome": "Pós-produção",
+        "servicos": [
+          {
+            "tipo": "atomico", "nome": "Edição", "custo": 100000, "prazo": 5,
+            "requisito": { "papel": "EDITOR", "peso": 1, "competencias": { "edicao": 10 } }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 208 packages, and audited 209 packages in 7s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+5 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+> cinebridge@3.1.0 db:migrate
+> node --env-file-if-exists=.env src/infrastructure/cli.ts migrate
+
+Migrações aplicadas.
+
+> cinebridge@3.1.0 db:seed
+> node --env-file-if-exists=.env src/infrastructure/cli.ts seed
+
+9 profissionais de demonstração cadastrados (ATVI e ATVII).
+
+> cinebridge@3.1.0 demo:av3
+> node --env-file-if-exists=.env scripts/demo-api-av3.ts
+
+{"level":40,"time":1793562559856,"pid":12256,"hostname":"FelipeGomes","reqId":"req-2","err":{"type":"ErroDominio","message":"Projeto não encontrado.","stack":"Error: Projeto não encontrado.\n    at SistemaRecomendacao.obter (file:///C:/Users/felip/Documents/Codex/2026-10-30/ola/work/av31-clean-install/src/application/service.ts:204:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","status":404},"requestId":"req-2","msg":"Requisição não concluída"}
+AV3: CONFIRMADA (2 profissionais).
+Composite: custo previsto 200000 centavos; prazo paralelo 10 dias.
+Adapter: arquivo recuperado; pagamento simulado e estornado.
+Pagamento repetido: mesma transação, sem nova cobrança.
+Relatório: 2 serviços com profissionais e disponibilidade.
+Decorator: gzip HTTP verificado; 3 registros de auditoria nesta execução do servidor.
+Cache: 1 acertos; 2 consultas sem entrada válida.
+
+> cinebridge@3.1.0 demo:av3
+> node --env-file-if-exists=.env scripts/demo-api-av3.ts
+
+AV3: CONFIRMADA (2 profissionais).
+Composite: custo previsto 200000 centavos; prazo paralelo 10 dias.
+Adapter: arquivo recuperado; pagamento simulado e estornado.
+Pagamento repetido: mesma transação, sem nova cobrança.
+Relatório: 2 serviços com profissionais e disponibilidade.
+Decorator: gzip HTTP verificado; 3 registros de auditoria nesta execução do servidor.
+Cache: 1 acertos; 2 consultas sem entrada válida.
+
+> cinebridge@3.1.0 demo:api-familias
+> node --env-file-if-exists=.env scripts/demo-api-familias.ts
+
+Modelos disponíveis: documentario, animacao, publicitario
+{"level":40,"time":1793562560909,"pid":12256,"hostname":"FelipeGomes","reqId":"req-w","err":{"type":"ErroDominio","message":"Projeto não encontrado.","stack":"Error: Projeto não encontrado.\n    at SistemaRecomendacao.obter (file:///C:/Users/felip/Documents/Codex/2026-10-30/ola/work/av31-clean-install/src/application/service.ts:204:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","status":404},"requestId":"req-w","msg":"Requisição não concluída"}
+
+documentario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000001 (documentario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Dora Montagem — EDITOR
+Ivo Pesquisa — DIRETOR
+Tema: Memórias locais
+Entrevistados: Nenhum previsto
+Notificação da família persistida.
+{"level":40,"time":1793562561598,"pid":12256,"hostname":"FelipeGomes","reqId":"req-18","err":{"type":"ErroDominio","message":"Projeto não encontrado.","stack":"Error: Projeto não encontrado.\n    at SistemaRecomendacao.obter (file:///C:/Users/felip/Documents/Codex/2026-10-30/ola/work/av31-clean-install/src/application/service.ts:204:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","status":404},"requestId":"req-18","msg":"Requisição não concluída"}
+
+animacao: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000002 (animacao)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Eva Animação — ANIMADOR, EFEITOS_VISUAIS
+Fábio Modelagem — MODELADOR_3D
+Animação 3D; software: blender
+Frames estimados: 1440
+Renderização estimada (1 worker): 0.80 h
+Notificação da família persistida.
+{"level":40,"time":1793562562024,"pid":12256,"hostname":"FelipeGomes","reqId":"req-1j","err":{"type":"ErroDominio","message":"Projeto não encontrado.","stack":"Error: Projeto não encontrado.\n    at SistemaRecomendacao.obter (file:///C:/Users/felip/Documents/Codex/2026-10-30/ola/work/av31-clean-install/src/application/service.ts:204:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","status":404},"requestId":"req-1j","msg":"Requisição não concluída"}
+
+publicitario: CONFIRMADA (2 profissionais)
+Projeto 30000000-0000-4000-8000-000000000003 (publicitario)
+Equipe: CONFIRMADA
+Custo: R$ 600.00
+Compatibilidade: 100.0%
+Gabi Arte — DIRETOR_ARTE
+Henrique Redação — REDATOR
+Marca: Marca demonstrativa
+Público-alvo: Público geral
+Notificação da família persistida.
+
+> cinebridge@3.1.0 typecheck
+> tsc --noEmit

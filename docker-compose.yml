@@ -1,0 +1,442 @@
+name: cinebridge-av5
+services:
+  cinebridge-api:
+    build:
+      context: .
+      dockerfile: servicos/api/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgres://cinebridge:${DB_PASSWORD:-cinebridge}@recomendacoes-db:5432/recomendacoes
+      AMQP_URL: amqp://${MQ_USER:-guest}:${MQ_PASSWORD:-guest}@cinebridge-mq:5672?heartbeat=5
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      GOVERNANCE_URL: http://cinebridge-governanca:3004/config
+    networks:
+      - cinebridge-net
+    depends_on:
+      recomendacoes-db:
+        condition: service_healthy
+      cinebridge-mq:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    logging: &a1
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+        compress: "true"
+    image: cinebridge-av5-api:local
+  cinebridge-profissionais:
+    build:
+      context: .
+      dockerfile: servicos/profissionais/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgres://cinebridge:${DB_PASSWORD:-cinebridge}@profissionais-db:5432/profissionais
+      AMQP_URL: amqp://${MQ_USER:-guest}:${MQ_PASSWORD:-guest}@cinebridge-mq:5672?heartbeat=5
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      GOVERNANCE_URL: http://cinebridge-governanca:3004/config
+    networks:
+      - cinebridge-net
+    depends_on:
+      profissionais-db:
+        condition: service_healthy
+      cinebridge-mq:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3001/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    logging: *a1
+    image: cinebridge-av5-profissionais:local
+  cinebridge-projetos:
+    build:
+      context: .
+      dockerfile: servicos/projetos/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgres://cinebridge:${DB_PASSWORD:-cinebridge}@projetos-db:5432/projetos
+      AMQP_URL: amqp://${MQ_USER:-guest}:${MQ_PASSWORD:-guest}@cinebridge-mq:5672?heartbeat=5
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      GOVERNANCE_URL: http://cinebridge-governanca:3004/config
+    networks:
+      - cinebridge-net
+    depends_on:
+      projetos-db:
+        condition: service_healthy
+      cinebridge-mq:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3002/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    logging: *a1
+    image: cinebridge-av5-projetos:local
+  cinebridge-notificacoes:
+    build:
+      context: .
+      dockerfile: servicos/notificacoes/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgres://cinebridge:${DB_PASSWORD:-cinebridge}@notificacoes-db:5432/notificacoes
+      AMQP_URL: amqp://${MQ_USER:-guest}:${MQ_PASSWORD:-guest}@cinebridge-mq:5672?heartbeat=5
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      GOVERNANCE_URL: http://cinebridge-governanca:3004/config
+    networks:
+      - cinebridge-net
+    depends_on:
+      notificacoes-db:
+        condition: service_healthy
+      cinebridge-mq:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3003/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+    logging: *a1
+    image: cinebridge-av5-notificacoes:local
+  recomendacoes-db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cinebridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cinebridge}
+      POSTGRES_DB: recomendacoes
+    ports:
+      - 127.0.0.1:5434:5432
+    volumes:
+      - recomendacoes-data:/var/lib/postgresql/data
+    networks:
+      - cinebridge-net
+      - acesso-recomendacoes-db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U cinebridge -d recomendacoes
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *a1
+  profissionais-db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cinebridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cinebridge}
+      POSTGRES_DB: profissionais
+    ports:
+      - 127.0.0.1:5432:5432
+    volumes:
+      - profissionais-data:/var/lib/postgresql/data
+    networks:
+      - cinebridge-net
+      - acesso-profissionais-db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U cinebridge -d profissionais
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *a1
+  projetos-db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cinebridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cinebridge}
+      POSTGRES_DB: projetos
+    ports:
+      - 127.0.0.1:5433:5432
+    volumes:
+      - projetos-data:/var/lib/postgresql/data
+    networks:
+      - cinebridge-net
+      - acesso-projetos-db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U cinebridge -d projetos
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *a1
+  notificacoes-db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cinebridge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cinebridge}
+      POSTGRES_DB: notificacoes
+    ports:
+      - 127.0.0.1:5435:5432
+    volumes:
+      - notificacoes-data:/var/lib/postgresql/data
+    networks:
+      - cinebridge-net
+      - acesso-notificacoes-db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U cinebridge -d notificacoes
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *a1
+  cinebridge-mq:
+    image: rabbitmq:3-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${MQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD:-guest}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: -rabbit loopback_users []
+    ports:
+      - 127.0.0.1:5672:5672
+      - 127.0.0.1:15672:15672
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ./observabilidade/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    hostname: cinebridge-mq
+    networks:
+      - cinebridge-net
+      - acesso-cinebridge-mq
+    healthcheck:
+      test:
+        - CMD
+        - rabbitmq-diagnostics
+        - -q
+        - check_port_connectivity
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    logging: *a1
+  cinebridge-governanca:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    build:
+      context: .
+      dockerfile: servicos/governanca/Dockerfile
+    image: cinebridge-av5-governanca:local
+    init: true
+    environment:
+      SERVICO: governanca
+      AMQP_URL: amqp://${MQ_USER:-guest}:${MQ_PASSWORD:-guest}@cinebridge-mq:5672?heartbeat=5
+      COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME:-cinebridge-av5}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    ports:
+      - 127.0.0.1:3004:3004
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - governanca-data:/data
+    depends_on:
+      cinebridge-mq:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+      jaeger:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3004/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+  gateway:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    image: nginx:1.28-alpine
+    ports:
+      - 127.0.0.1:3000:3000
+      - 127.0.0.1:3001:3001
+      - 127.0.0.1:3002:3002
+      - 127.0.0.1:3003:3003
+    volumes:
+      - ./observabilidade/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      cinebridge-api:
+        condition: service_healthy
+      cinebridge-profissionais:
+        condition: service_healthy
+      cinebridge-projetos:
+        condition: service_healthy
+      cinebridge-notificacoes:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - for p in 3000 3001 3002 3003; do wget -q -O /dev/null
+          http://127.0.0.1:$$p/health || exit 1; done
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+  prometheus:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=512MB
+    ports:
+      - 127.0.0.1:9090:9090
+    volumes:
+      - ./observabilidade/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+  grafana:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    image: grafana/grafana:12.2.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-cinebridge-av5}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - 127.0.0.1:3030:3000
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./observabilidade/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observabilidade/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+      - loki
+      - jaeger
+  loki:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    image: grafana/loki:3.5.5
+    command:
+      - -config.file=/etc/loki/loki.yaml
+    ports:
+      - 127.0.0.1:3100:3100
+    volumes:
+      - ./observabilidade/loki.yaml:/etc/loki/loki.yaml:ro
+      - loki-data:/loki
+  jaeger:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+      - acesso-observabilidade
+    logging: *a1
+    image: jaegertracing/all-in-one:1.76.0
+    user: 0:0
+    environment:
+      SPAN_STORAGE_TYPE: badger
+      COLLECTOR_OTLP_ENABLED: "true"
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+      BADGER_SPAN_STORE_TTL: 72h
+      BADGER_MAINTENANCE_INTERVAL: 1m
+    ports:
+      - 127.0.0.1:16686:16686
+    volumes:
+      - jaeger-data:/badger
+  alloy:
+    restart: unless-stopped
+    networks:
+      - cinebridge-net
+    logging: *a1
+    image: grafana/alloy:v1.11.2
+    user: 0:0
+    command:
+      - run
+      - --storage.path=/var/lib/alloy
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./observabilidade/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy
+    depends_on:
+      - loki
+networks:
+  cinebridge-net:
+    driver: bridge
+    internal: true
+  acesso-cinebridge-api:
+    driver: bridge
+  acesso-cinebridge-profissionais:
+    driver: bridge
+  acesso-cinebridge-projetos:
+    driver: bridge
+  acesso-cinebridge-notificacoes:
+    driver: bridge
+  acesso-recomendacoes-db:
+    driver: bridge
+  acesso-profissionais-db:
+    driver: bridge
+  acesso-projetos-db:
+    driver: bridge
+  acesso-notificacoes-db:
+    driver: bridge
+  acesso-cinebridge-mq:
+    driver: bridge
+  acesso-observabilidade:
+    driver: bridge
+volumes:
+  recomendacoes-data: null
+  profissionais-data: null
+  projetos-data: null
+  notificacoes-data: null
+  rabbitmq-data: null
+  prometheus-data: {}
+  grafana-data: {}
+  loki-data: {}
+  jaeger-data: {}
+  alloy-data: {}
+  governanca-data: {}

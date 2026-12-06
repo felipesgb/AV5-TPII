@@ -1,0 +1,23 @@
+
+> cinebridge-av4-tpii@4.0.0 verify:av4
+> node scripts/verificar-av4.mjs
+
+▶ AV4: integração real AMQP, bancos isolados, concorrência e idempotência
+  ✔ cada banco contém somente tabelas do domínio proprietário (47.248ms)
+  ✔ 20 consultas paralelas correlacionam respostas e consultam o seed persistido (76.8617ms)
+  ✔ timeout encerra consulta sem resposta e preserva a conexão (47.5384ms)
+  ✔ API recomenda profissionais via MQ e sincroniza o projeto (312.4004ms)
+  ✔ atualizações concorrentes: uma vence e a versão antiga recebe 409 (61.4966ms)
+  ✔ projeto recebido fora de ordem não regride (522.1981ms)
+  ✔ entrega duplicada gera somente duas notificações, uma por canal (319.059ms)
+  ✔ confirmação e reservas impedem profissional em dois projetos sobrepostos (103.8742ms)
+  ✔ Abstract Factory conserva a notificação específica da família (270.1961ms)
+✔ AV4: integração real AMQP, bancos isolados, concorrência e idempotência (1796.4874ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2005.9723

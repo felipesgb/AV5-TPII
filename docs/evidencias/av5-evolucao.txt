@@ -1,0 +1,38 @@
+
+> cinebridge-av5-tpii@5.0.0 verify:evolucao
+> node scripts/verificar-evolucao.mjs
+
+ Container cinebridge-av5-cinebridge-governanca-1 Stopping
+ Container cinebridge-av5-cinebridge-governanca-1 Stopped
+ Container cinebridge-av5-cinebridge-governanca-run-b84a79d86969 Creating
+ Container cinebridge-av5-cinebridge-governanca-run-b84a79d86969 Created
+{"level":"info","timestamp":"2026-12-06T19:34:31.046Z","service":"cinebridge-governanca","action":"cache_expand","config":{"version":11,"strategy":"original","cacheEnabled":true,"cacheTtlMs":10000,"cacheMax":200,"compressionLevel":6},"snapshot":{"latency":2.5,"cacheHit":0.1,"cpu":{"profissionais":0.8}},"success":true,"msg":"Decisão autônoma aplicada"}
+Ação real aplicada com relógio controlado: cache_expand
+{"level":"info","timestamp":"2026-12-06T19:34:31.110Z","service":"cinebridge-governanca","action":"strategy_budget","config":{"version":12,"strategy":"orcamento","cacheEnabled":true,"cacheTtlMs":20000,"cacheMax":400,"compressionLevel":6},"snapshot":{"latency":2.5,"cacheHit":0.1,"cpu":{"profissionais":0.8}},"success":true,"msg":"Decisão autônoma aplicada"}
+Ação real aplicada com relógio controlado: strategy_budget
+{"level":"info","timestamp":"2026-12-06T19:34:31.173Z","service":"cinebridge-governanca","action":"cache_expand","config":{"version":12,"strategy":"orcamento","cacheEnabled":true,"cacheTtlMs":20000,"cacheMax":400,"compressionLevel":6},"snapshot":{"latency":2.5,"cacheHit":0.1,"cpu":{"profissionais":0.8}},"success":true,"msg":"Decisão autônoma aplicada"}
+Ação real aplicada com relógio controlado: cache_expand
+{"level":"info","timestamp":"2026-12-06T19:34:31.233Z","service":"cinebridge-governanca","action":"cache_expand","config":{"version":13,"strategy":"orcamento","cacheEnabled":true,"cacheTtlMs":40000,"cacheMax":800,"compressionLevel":6},"snapshot":{"latency":2.5,"cacheHit":0.1,"cpu":{"profissionais":0.8}},"success":true,"msg":"Decisão autônoma aplicada"}
+Ação real aplicada com relógio controlado: cache_expand
+{"level":"info","timestamp":"2026-12-06T19:34:31.581Z","service":"cinebridge-governanca","action":"scale_up","service":"profissionais","snapshot":{"latency":2.5,"cacheHit":0.1,"cpu":{"profissionais":0.8}},"success":true,"msg":"Decisão autônoma aplicada"}
+Ação real aplicada com relógio controlado: scale_up
+Uma recomendação real usou orçamento após a decisão automática.
+Nginx distribuiu requisições reais entre o serviço original e a réplica.
+{"level":"info","timestamp":"2026-12-06T19:34:42.117Z","service":"cinebridge-governanca","action":"cache_fresh","config":{"version":14,"strategy":"orcamento","cacheEnabled":true,"cacheTtlMs":20000,"cacheMax":800,"compressionLevel":6},"snapshot":{"latency":0.1,"cacheHit":0.9,"cpu":{"profissionais":0.2}},"success":true,"msg":"Decisão autônoma aplicada"}
+{"level":"info","timestamp":"2026-12-06T19:34:42.436Z","service":"cinebridge-governanca","action":"scale_down","service":"profissionais","snapshot":{"latency":0.1,"cacheHit":0.9,"cpu":{"profissionais":0.2}},"success":true,"msg":"Decisão autônoma aplicada"}
+AV5: GOVERNANÇA APROVADA. Limiares simulados; configuração, fanout, auditoria, criação, tráfego e remoção reais.
+ Container cinebridge-av5-jaeger-1 Running
+ Container cinebridge-av5-prometheus-1 Running
+ Container cinebridge-av5-cinebridge-mq-1 Running
+ Container cinebridge-av5-cinebridge-mq-1 Waiting
+ Container cinebridge-av5-cinebridge-mq-1 Healthy
+ Container cinebridge-av5-cinebridge-governanca-1 Starting
+ Container cinebridge-av5-cinebridge-governanca-1 Started
+ Container cinebridge-av5-cinebridge-governanca-1 Waiting
+ Container cinebridge-av5-cinebridge-mq-1 Waiting
+ Container cinebridge-av5-jaeger-1 Waiting
+ Container cinebridge-av5-prometheus-1 Waiting
+ Container cinebridge-av5-prometheus-1 Healthy
+ Container cinebridge-av5-cinebridge-mq-1 Healthy
+ Container cinebridge-av5-jaeger-1 Healthy
+ Container cinebridge-av5-cinebridge-governanca-1 Healthy

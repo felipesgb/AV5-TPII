@@ -1,0 +1,288 @@
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+abstract class OrquestradorEquipe {
+  +orquestrar(projeto, profissionais, estrategia, fixos, excluidos, papeisAlvo): Equipe
+  #validarRestricoes(projeto)
+  #normalizarDados(projeto, profissionais)
+  #posProcessar(projeto, ranking, fixos)
+}
+class OrquestradorPadrao
+class "comporEquipe" as ComposicaoEquipe <<função>>
+OrquestradorPadrao --> ComposicaoEquipe : programação dinâmica
+interface RecomendacaoStrategy {
+  +recomendar(projeto, profissionais)
+}
+class SimilaridadeCosseno
+class FiltragemColaborativa
+class RegrasOrcamento
+OrquestradorEquipe <|-- OrquestradorPadrao
+OrquestradorEquipe --> RecomendacaoStrategy
+RecomendacaoStrategy <|.. SimilaridadeCosseno
+RecomendacaoStrategy <|.. FiltragemColaborativa
+RecomendacaoStrategy <|.. RegrasOrcamento
+
+class Projeto {
+  +servicoPrincipal: ServicoProjeto
+  +calcularCustoTotal(): number
+  +dados: DadosProjeto
+  +equipe: Equipe
+  +profissionais: Profissional[]
+  +aceitar(visitante)
+  +clonar(): Projeto
+}
+class Profissional {
+  +aceitar(visitante)
+}
+class Competencia
+class Avaliacao
+class Recomendacao
+class Equipe
+class MembroEquipe
+class Convite
+Profissional *-- Competencia
+Profissional *-- Avaliacao
+Recomendacao --> Projeto
+Recomendacao *-- Equipe
+Recomendacao *-- Convite
+Equipe *-- MembroEquipe
+MembroEquipe --> Profissional
+Convite --> Profissional
+
+interface VisitanteProjeto {
+  +visitarProjeto(projeto)
+  +visitarProfissional(profissional)
+}
+class ValidadorConsistencia
+class CalculadorCompatibilidade
+class GeradorRelatorio
+Projeto --> VisitanteProjeto
+Profissional --> VisitanteProjeto
+VisitanteProjeto <|.. ValidadorConsistencia
+VisitanteProjeto <|.. CalculadorCompatibilidade
+VisitanteProjeto <|.. GeradorRelatorio
+
+class SistemaRecomendacao {
+  +listarModelos(): ResumoModelo[]
+  +criarDoModelo(nome: string, ajustes): Promise<Recomendacao>
+}
+interface Repositorio
+interface Catalogo
+class CatalogoResiliente
+class RepositorioPostgres
+interface PublicadorEventos
+class BarramentoEventos
+class DespachanteEventos
+interface Observador {
+  +atualizar(evento, signal)
+}
+class NotificadorEmail
+class NotificadorInterno
+class AuditoriaRecomendacao
+SistemaRecomendacao --> OrquestradorEquipe
+SistemaRecomendacao --> Repositorio
+SistemaRecomendacao --> Catalogo
+Catalogo <|.. CatalogoResiliente
+CatalogoResiliente --> Repositorio
+Repositorio <|.. RepositorioPostgres
+DespachanteEventos --> Repositorio
+DespachanteEventos --> PublicadorEventos
+PublicadorEventos <|.. BarramentoEventos
+BarramentoEventos o-- Observador : EventEmitter
+Observador <|.. NotificadorEmail
+Observador <|.. NotificadorInterno
+Observador <|.. AuditoriaRecomendacao
+note bottom of RepositorioPostgres
+  TypeORM / PostgreSQL
+  Tabelas relacionadas, migração e transações.
+  Uma recomendação corrente por projeto.
+end note
+abstract class ProjetoEspecializado {
+  {abstract} +criarFabrica(): FabricaProjeto
+}
+class ProjetoDocumentario {
+  +clonar(): ProjetoDocumentario
+}
+class ProjetoAnimacao {
+  +clonar(): ProjetoAnimacao
+}
+class ProjetoPublicitario {
+  +clonar(): ProjetoPublicitario
+}
+Projeto <|-- ProjetoEspecializado
+ProjetoEspecializado <|-- ProjetoDocumentario
+ProjetoEspecializado <|-- ProjetoAnimacao
+ProjetoEspecializado <|-- ProjetoPublicitario
+class RegistroPrototipos {
+  +listar(): ResumoModelo[]
+  +registrar(nome: string, projeto: Projeto): void
+  +clonar(nome: string): Projeto
+  +criar(nome: string, ajustes: Partial<DadosProjeto>): Projeto
+}
+RegistroPrototipos "1" *-- "0..*" Projeto : cópias defensivas
+SistemaRecomendacao "1" --> "1" RegistroPrototipos : cadastro por modelo
+interface FabricaProjeto {
+  +tipo: string
+  +criarProjeto(dados: DadosProjeto, equipe?: Equipe, profissionais?: Profissional[]): Projeto
+  +criarValidador(): ValidadorProjeto
+  +criarRecomendador(base?: RecomendacaoStrategy): RecomendacaoStrategy
+  +criarNotificador(entregar: EntregarNotificacao): Observador
+  +criarRelatorio(): GeradorRelatorio
+}
+abstract class FabricaPrototipo
+class FabricaDocumentario
+class FabricaAnimacao
+class FabricaPublicitario
+class FabricaPadrao
+FabricaProjeto <|.. FabricaPrototipo
+FabricaProjeto <|.. FabricaPadrao
+FabricaPrototipo <|-- FabricaDocumentario
+FabricaPrototipo <|-- FabricaAnimacao
+FabricaPrototipo <|-- FabricaPublicitario
+FabricaPrototipo "1" *-- "1" Projeto : protótipo privado
+ProjetoDocumentario ..> FabricaDocumentario : Factory Method
+ProjetoAnimacao ..> FabricaAnimacao : Factory Method
+ProjetoPublicitario ..> FabricaPublicitario : Factory Method
+class RegistroFabricas {
+  +registrar(fabrica: FabricaProjeto): void
+  +obter(tipo: string): FabricaProjeto
+}
+RegistroFabricas "1" o-- "0..*" FabricaProjeto
+SistemaRecomendacao "1" --> "1" RegistroFabricas
+OrquestradorEquipe "1" --> "1" FabricaProjeto : injetada no construtor
+interface ValidadorProjeto {
+  +validarDados(dados: DadosProjeto): void
+}
+class ValidadorPadrao
+abstract class ValidadorFamilia
+ValidadorProjeto <|.. ValidadorPadrao
+ValidadorConsistencia <|-- ValidadorPadrao
+ValidadorPadrao <|-- ValidadorFamilia
+class ValidadorDocumentario
+class ValidadorAnimacao
+class ValidadorPublicitario
+ValidadorFamilia <|-- ValidadorDocumentario
+ValidadorFamilia <|-- ValidadorAnimacao
+ValidadorFamilia <|-- ValidadorPublicitario
+FabricaDocumentario ..> ProjetoDocumentario : cria
+FabricaAnimacao ..> ProjetoAnimacao : cria
+FabricaPublicitario ..> ProjetoPublicitario : cria
+FabricaDocumentario ..> ValidadorDocumentario : cria
+FabricaAnimacao ..> ValidadorAnimacao : cria
+FabricaPublicitario ..> ValidadorPublicitario : cria
+abstract class RecomendadorFamilia
+class RecomendadorDocumentario
+class RecomendadorAnimacao
+class RecomendadorPublicitario
+RecomendacaoStrategy <|.. RecomendadorFamilia
+RecomendadorFamilia <|-- RecomendadorDocumentario
+RecomendadorFamilia <|-- RecomendadorAnimacao
+RecomendadorFamilia <|-- RecomendadorPublicitario
+FabricaDocumentario ..> RecomendadorDocumentario : cria
+FabricaAnimacao ..> RecomendadorAnimacao : cria
+FabricaPublicitario ..> RecomendadorPublicitario : cria
+abstract class NotificadorFamilia
+class NotificadorDocumentario
+class NotificadorAnimacao
+class NotificadorPublicitario
+Observador <|.. NotificadorFamilia
+NotificadorFamilia <|-- NotificadorDocumentario
+NotificadorFamilia <|-- NotificadorAnimacao
+NotificadorFamilia <|-- NotificadorPublicitario
+FabricaDocumentario ..> NotificadorDocumentario : cria
+FabricaAnimacao ..> NotificadorAnimacao : cria
+FabricaPublicitario ..> NotificadorPublicitario : cria
+class NotificadorPorProjeto
+Observador <|.. NotificadorPorProjeto
+NotificadorPorProjeto --> RegistroFabricas
+NotificadorPorProjeto --> Repositorio : entrega idempotente
+class RelatorioDocumentario
+class RelatorioAnimacao
+class RelatorioPublicitario
+GeradorRelatorio <|-- RelatorioDocumentario
+GeradorRelatorio <|-- RelatorioAnimacao
+GeradorRelatorio <|-- RelatorioPublicitario
+FabricaDocumentario ..> RelatorioDocumentario : cria
+FabricaAnimacao ..> RelatorioAnimacao : cria
+FabricaPublicitario ..> RelatorioPublicitario : cria
+package "Adapter - ATVIII" {
+  interface AdaptadorArmazenamento {
+    +salvarArquivo(conteudo, metadados): Promise<string>
+    +recuperarArquivo(id): Promise<Buffer>
+    +listarArquivos(prefixo): Promise<string[]>
+  }
+  interface AdaptadorPagamento {
+    +efetuarPagamento(valor, origem, destino): Promise<string>
+    +cancelarPagamento(id): Promise<boolean>
+    +verificarPagamento(id): Promise<string>
+  }
+  interface AdaptadorProfissional {
+    +listarProfissionais(criterios): Promise<DadosProfissional[]>
+    +detalharProfissional(id): Promise<DadosProfissional>
+    +registrarAvaliacao(id, avaliacao): Promise<void>
+  }
+  class AdaptadorS3
+  class AdaptadorGoogleCloud
+  class AdaptadorStripe
+  class AdaptadorPagSeguro
+  class AdaptadorLinkedIn
+  class AdaptadorInterno
+  class S3Simulado
+  class GoogleCloudSimulado
+  class StripeSimulado
+  class PagSeguroSimulado
+  class LinkedInSimulado
+  AdaptadorArmazenamento <|.. AdaptadorS3
+  AdaptadorArmazenamento <|.. AdaptadorGoogleCloud
+  AdaptadorPagamento <|.. AdaptadorStripe
+  AdaptadorPagamento <|.. AdaptadorPagSeguro
+  AdaptadorProfissional <|.. AdaptadorLinkedIn
+  AdaptadorProfissional <|.. AdaptadorInterno
+  AdaptadorS3 --> S3Simulado
+  AdaptadorGoogleCloud --> GoogleCloudSimulado
+  AdaptadorStripe --> StripeSimulado
+  AdaptadorPagSeguro --> PagSeguroSimulado
+  AdaptadorLinkedIn --> LinkedInSimulado
+  AdaptadorInterno --> Repositorio
+}
+SistemaRecomendacao --> "1" AdaptadorArmazenamento : configurado
+SistemaRecomendacao --> "1" AdaptadorPagamento : configurado
+SistemaRecomendacao --> "1" AdaptadorProfissional : configurado
+class FonteProfissionaisSincronizada {
+  +profissionais(): Promise<DadosProfissional[]>
+}
+SistemaRecomendacao --> FonteProfissionaisSincronizada : fonte atual
+FonteProfissionaisSincronizada --> AdaptadorProfissional : consulta
+FonteProfissionaisSincronizada --> Repositorio : sincroniza perfis
+package "Composite - ATVIII" {
+  interface ServicoProjeto {
+    +calcularCusto(): number
+    +obterPrazo(): number
+    +listarSubservicos(): ServicoProjeto[]
+    +validar(): void
+    +recomendar(projeto, profissionais, estrategia)
+  }
+  class ServicoAtomico
+  class PacoteServico
+  ServicoProjeto <|.. ServicoAtomico
+  ServicoProjeto <|.. PacoteServico
+  PacoteServico "1" *-- "1..*" ServicoProjeto : filhos
+}
+Projeto "1" *-- "1" ServicoProjeto : principal
+package "Decorator - ATVIII" {
+  class RecomendadorBase
+  abstract class Decorator
+  class CacheDecorator
+  class AuditoriaDecorator
+  class CompressaoDecorator
+  class PoliticaDecoradores
+  RecomendacaoStrategy <|.. RecomendadorBase
+  RecomendacaoStrategy <|.. Decorator
+  Decorator <|-- CacheDecorator
+  Decorator <|-- AuditoriaDecorator
+  Decorator <|-- CompressaoDecorator
+  Decorator "1" o--> "1" RecomendacaoStrategy : interno
+  PoliticaDecoradores ..> Decorator : compoe
+}
+SistemaRecomendacao --> PoliticaDecoradores
+@enduml

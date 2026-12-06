@@ -1,0 +1,14 @@
+
+> cinebridge-av5-tpii@5.0.0 verify:persistencia
+> node --env-file-if-exists=.env scripts/verificar-persistencia.ts
+
+.env not found. Continuing without it.
+ Container cinebridge-av5-prometheus-1 Restarting
+ Container cinebridge-av5-loki-1 Restarting
+ Container cinebridge-av5-jaeger-1 Restarting
+ Container cinebridge-av5-grafana-1 Restarting
+ Container cinebridge-av5-prometheus-1 Started
+ Container cinebridge-av5-grafana-1 Started
+ Container cinebridge-av5-jaeger-1 Started
+ Container cinebridge-av5-loki-1 Started
+PERSISTÊNCIA AV5: APROVADA. Série histórica, log e4e9247bf7673fda5d5b5fda6b3a06fd, trace Badger e dashboard recuperados após reiniciar os quatro backends.

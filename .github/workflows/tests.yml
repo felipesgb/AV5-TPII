@@ -1,0 +1,72 @@
+name: Verificar Cinebridge
+on:
+  - push
+  - pull_request
+jobs:
+  multiplataforma:
+    strategy:
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-24.04
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run demo:familias
+  postgres:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: cinebridge
+          POSTGRES_PASSWORD: cinebridge
+          POSTGRES_DB: cinebridge_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://cinebridge:cinebridge@127.0.0.1:5432/cinebridge_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run verify:api
+  distribuido:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: docker compose up -d --build --wait --wait-timeout 300
+      - run: npm run demo:av4
+      - run: npm run verify:av4
+      - run: npm run demo:av3
+      - run: npm run demo:api-familias
+      - run: npm run demo:av5
+      - run: npm run verify:evolucao
+      - run: npm run verify:recuperacao
+      - run: npm run verify:persistencia
+      - if: always()
+        run: docker compose logs --no-color
+      - if: always()
+        run: npm run replicas:limpar
+      - if: always()
+        run: docker compose down
